@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Fullscreen Tab</title>
+
+<style>
+body{
+    background:black;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    margin-top:100px;
+    cursor: none; /* hides mouse cursor */
+}
+</style>
+</head>
+
+<body>
+
+<h1>Fullscreen Demo Tab</h1>
+<p>If fullscreen does not start, click anywhere once.</p>
+
+<script>
+function goFullscreen(){
+    if(document.documentElement.requestFullscreen){
+        document.documentElement.requestFullscreen().catch(()=>{});
+    }
+}
+
+/* Try automatically on load */
+window.onload = function(){
+    goFullscreen();
+};
+
+/* Fallback: if browser blocks it, one click will enable */
+document.addEventListener("click", goFullscreen);
+</script>
+
+</body>
+</html>
